@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { Starburst } from "@/components/art/decor";
 import { MilcaLogo } from "@/components/brand/milca-logo";
 import { ProductMedia } from "@/components/commerce/product-media";
@@ -18,6 +20,22 @@ const VIP_WHATSAPP_URL = `https://wa.me/263775939688?text=${encodeURIComponent(
   `Hi MILCA! Please add me to the ${DROP_LABEL} VIP list so I get early access.`,
 )}`;
 
+/**
+ * Looping sneak-peek clip. Drop the file at `public/coming-soon/sneak-peek.mp4`
+ * and it replaces the placeholder box automatically — no code change needed.
+ * Keep it around 10s, muted, H.264, under ~5 MB so the poster stays quick.
+ */
+const SNEAK_PEEK_VIDEO = "/coming-soon/sneak-peek.mp4";
+const SNEAK_PEEK_POSTER = "/coming-soon/sneak-peek-poster.jpg";
+
+function sneakPeekExists() {
+  return existsSync(path.join(process.cwd(), "public", SNEAK_PEEK_VIDEO));
+}
+
+function sneakPeekPosterExists() {
+  return existsSync(path.join(process.cwd(), "public", SNEAK_PEEK_POSTER));
+}
+
 export const metadata: Metadata = {
   title: "Coming Soon",
   description:
@@ -26,6 +44,9 @@ export const metadata: Metadata = {
 };
 
 export default function ComingSoonPage() {
+  const hasVideo = sneakPeekExists();
+  const hasPoster = sneakPeekPosterExists();
+
   return (
     <div id="home" className="flex min-h-screen flex-col bg-cream">
       {/* Announcement strip */}
@@ -122,13 +143,29 @@ export default function ComingSoonPage() {
               </svg>
 
               <div className="relative z-10 flex h-full w-full items-center justify-center">
-                <ProductMedia
-                  aspect="auto"
-                  variant="yellow"
-                  title={`${DROP_LABEL} sneak peek`}
-                  caption={DROP_LABEL}
-                  className="h-[80%] w-[80%] rounded-xl shadow-sticker-lg"
-                />
+                {hasVideo ? (
+                  <div className="relative h-[80%] w-[80%] overflow-hidden rounded-xl border-2 border-outline bg-ink-black shadow-sticker-lg">
+                    <video
+                      className="h-full w-full object-cover"
+                      src={SNEAK_PEEK_VIDEO}
+                      poster={hasPoster ? SNEAK_PEEK_POSTER : undefined}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${DROP_LABEL} sneak peek`}
+                    />
+                  </div>
+                ) : (
+                  <ProductMedia
+                    aspect="auto"
+                    variant="yellow"
+                    title={`${DROP_LABEL} sneak peek`}
+                    caption={DROP_LABEL}
+                    className="h-[80%] w-[80%] rounded-xl shadow-sticker-lg"
+                  />
+                )}
               </div>
 
               <span className="absolute -bottom-3 left-2 z-20 inline-block rotate-[-6deg] rounded-full border-2 border-outline bg-sunshine-yellow px-5 py-2 font-headline text-headline-md uppercase text-on-sunshine-yellow shadow-sticker-sm sm:left-0">
