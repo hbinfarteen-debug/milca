@@ -126,7 +126,7 @@ export default function ComingSoonPage() {
 
           {/* Teaser card */}
           <div className="order-2 lg:order-none lg:col-span-5 lg:row-span-2">
-            <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[360px] lg:aspect-[3/4] lg:max-w-[420px]">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[300px] sm:max-w-[360px] lg:aspect-[3/4] lg:max-w-[420px]">
               <svg
                 className="absolute inset-0 h-full w-full text-sky-blue"
                 viewBox="0 0 400 480"
@@ -146,7 +146,7 @@ export default function ComingSoonPage() {
                 {hasVideo ? (
                   <div className="relative h-[80%] w-[80%] overflow-hidden rounded-xl border-2 border-outline bg-ink-black shadow-sticker-lg">
                     <video
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                       src={SNEAK_PEEK_VIDEO}
                       poster={hasPoster ? SNEAK_PEEK_POSTER : undefined}
                       autoPlay
