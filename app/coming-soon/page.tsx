@@ -173,14 +173,6 @@ export default function ComingSoonPage() {
           <span className="text-cream/75">© 2026 MILCA · {DROP_CITY}, Zimbabwe</span>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <a
-              href="https://wa.me/263715198745"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sunshine-yellow underline-offset-4 hover:underline"
-            >
-              WhatsApp 0715 198 745
-            </a>
             <span className="font-script text-script-md text-coral">Made with Love</span>
           </div>
         </div>
